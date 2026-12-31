@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAY BY DAY — Small habits. Big changes.</title>
+  <meta name="description" content="DAY BY DAY es una plataforma minimalista y editorial para desarrollar disciplina, constancia y organización mediante el seguimiento diario de hábitos." />
+  <meta name="theme-color" content="#354438" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F6F4EE',
+            sage: '#A8B5A0',
+            'sage-light': '#E6EBE3',
+            forest: '#354438',
+            'forest-hover': '#28342A',
+            charcoal: '#242424',
+            pure: '#FFFFFF',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 8px 30px rgba(53, 68, 56, 0.06)',
+            card: '0 4px 20px rgba(36, 36, 36, 0.04)',
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="antialiased selection:bg-sage/40 selection:text-forest">
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-sage/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="#inicio" onclick="navigateTo('inicio'); return false;" class="flex items-center gap-3 group" aria-label="DAY BY DAY - Ir a inicio">
+          <div class="w-9 h-9 rounded-full bg-forest text-pure flex items-center justify-center shadow-sm transition-transform group-hover:scale-105">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l2.5 2.5"></path></svg>
+          </div>
+          <div class="flex flex-col leading-none">
+            <span class="font-serif text-xl font-semibold tracking-wide text-forest">DAY BY DAY</span>
+            <span class="text-[10px] tracking-[0.18em] uppercase text-charcoal/60 mt-1">Small habits. Big changes.</span>
+          </div>
+        </a>
+        <nav class="hidden md:flex items-center gap-7" aria-label="Navegación principal">
+          <a href="#inicio" data-nav="inicio" onclick="navigateTo('inicio'); return false;" class="nav-link text-sm text-charcoal/80 hover:text-forest active">Inicio</a>
+          <a href="#como-funciona" data-nav="como-funciona" onclick="navigateTo('como-funciona'); return false;" class="nav-link text-sm text-charcoal/80 hover:text-forest">Cómo funciona</a>
+          <a href="#calendario" data-nav="calendario" onclick="navigateTo('calendario'); return false;" class="nav-link text-sm text-charcoal/80 hover:text-forest">Calendario</a>
+          <a href="#habitos" data-nav="habitos" onclick="navigateTo('habitos'); return false;" class="nav-link text-sm text-charcoal/80 hover:text-forest">Hábitos</a>
+          <a href="#retos" data-nav="retos" onclick="navigateTo('retos'); return false;" class="nav-link text-sm text-charcoal/80 hover:text-forest">Retos</a>
+          <a href="#sobre-nosotros" data-nav="sobre-nosotros" onclick="navigateTo('sobre-nosotros'); return false;" class="nav-link text-sm text-charcoal/80 hover:text-forest">Sobre nosotros</a>
+        </nav>
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="navigateTo('calendario')" class="hidden md:inline-flex items-center gap-2 bg-forest hover:bg-forest-hover text-pure text-sm font-medium px-5 py-2.5 rounded-full transition shadow-sm">
+            <span>Start today</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+          </button>
+          <button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl border border-sage/50 bg-pure text-forest hover:bg-sage-light transition" aria-label="Abrir menú">
+            <svg id="icon-menu-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+            <svg id="icon-menu-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-sage/30 bg-pure px-4 pt-3 pb-5 shadow-soft">
+      <nav class="flex flex-col gap-1">
+        <a href="#inicio" onclick="navigateTo('inicio'); closeMobileMenu(); return false;" class="px-4 py-3 rounded-xl text-sm font-medium text-charcoal hover:bg-cream">Inicio</a>
+        <a href="#como-funciona" onclick="navigateTo('como-funciona'); closeMobileMenu(); return false;" class="px-4 py-3 rounded-xl text-sm font-medium text-charcoal hover:bg-cream">Cómo funciona</a>
+        <a href="#calendario" onclick="navigateTo('calendario'); closeMobileMenu(); return false;" class="px-4 py-3 rounded-xl text-sm font-medium text-charcoal hover:bg-cream">Calendario</a>
+        <a href="#habitos" onclick="navigateTo('habitos'); closeMobileMenu(); return false;" class="px-4 py-3 rounded-xl text-sm font-medium text-charcoal hover:bg-cream">Hábitos</a>
+        <a href="#retos" onclick="navigateTo('retos'); closeMobileMenu(); return false;" class="px-4 py-3 rounded-xl text-sm font-medium text-charcoal hover:bg-cream">Retos</a>
+        <a href="#sobre-nosotros" onclick="navigateTo('sobre-nosotros'); closeMobileMenu(); return false;" class="px-4 py-3 rounded-xl text-sm font-medium text-charcoal hover:bg-cream">Sobre nosotros</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full">
+    <!-- Inicio -->
+    <section id="view-inicio" class="view-section active">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 lg:pt-20 lg:pb-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-7 space-y-7">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pure border border-sage/50 text-xs font-medium text-forest tracking-wide">
+              <span class="w-2 h-2 rounded-full bg-sage"></span><span>Small habits. Big changes.</span>
+            </div>
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] leading-[1.12] font-medium text-forest tracking-tight">
+              You don't need to change everything. Just start with one habit.
+            </h1>
+            <p class="text-base sm:text-lg text-charcoal/75 leading-relaxed max-w-xl">
+              DAY BY DAY es tu espacio sereno para construir disciplina, constancia y organización. Registra tus rutinas diarias, visualiza tu progreso real en el calendario y avanza a tu ritmo, sin presión.
+            </p>
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <button type="button" onclick="navigateTo('calendario')" class="inline-flex items-center gap-2.5 bg-forest hover:bg-forest-hover text-pure font-medium px-8 py-3.5 rounded-full transition shadow-soft">
+                <span>Start today</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+              </button>
+              <button type="button" onclick="navigateTo('como-funciona')" class="inline-flex items-center gap-2 bg-pure hover:bg-sage-light text-forest border border-sage/60 font-medium px-7 py-3.5 rounded-full transition">Cómo funciona</button>
+            </div>
+          </div>
+          <div class="lg:col-span-5">
+            <div class="relative mx-auto max-w-md">
+              <div class="absolute -inset-4 bg-sage/20 rounded-[2rem] -rotate-2"></div>
+              <div class="relative bg-pure rounded-3xl p-6 sm:p-7 border border-sage/40 shadow-soft space-y-5">
+                <div class="flex items-center justify-between border-b border-sage/20 pb-4">
+                  <div>
+                    <p class="text-xs uppercase tracking-[0.16em] text-charcoal/50">Tu espacio diario</p>
+                    <p class="font-serif text-xl text-forest font-medium mt-0.5">Rutina con intención</p>
+                  </div>
+                  <div class="w-10 h-10 rounded-full bg-cream flex items-center justify-center text-forest">✓</div>
+                </div>
+                <div id="home-preview-content" class="space-y-4"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-20">
+        <div class="flex items-end justify-between mb-8">
+          <div>
+            <p class="text-xs uppercase tracking-[0.2em] text-forest font-semibold mb-2">Retos disponibles</p>
+            <h2 class="font-serif text-3xl text-forest font-medium">Pequeños desafíos guiados</h2>
+          </div>
+          <button type="button" onclick="navigateTo('retos')" class="text-sm font-medium text-forest underline underline-offset-4">Ver todos</button>
+        </div>
+        <div id="home-challenges-preview" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- Calendario -->
+    <section id="view-calendario" class="view-section">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <p class="text-xs uppercase tracking-[0.2em] text-forest font-semibold mb-2">Seguimiento diario</p>
+            <h1 class="font-serif text-3xl sm:text-4xl text-forest font-medium">Calendario de hábitos</h1>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" onclick="goToToday()" class="px-4 py-2.5 rounded-full text-sm font-medium bg-pure border border-sage/60 text-forest hover:bg-sage-light">Hoy</button>
+            <button type="button" onclick="openHabitModal()" class="px-5 py-2.5 rounded-full text-sm font-medium bg-forest hover:bg-forest-hover text-pure shadow-sm">+ Añadir hábito</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+          <div class="bg-pure rounded-2xl p-5 border border-sage/40 shadow-card">
+            <p class="text-xs uppercase tracking-wider text-charcoal/55 font-medium">Completado hoy</p>
+            <div class="flex items-baseline justify-between mt-2"><span id="stat-today-pct" class="font-serif text-3xl text-forest font-semibold">0%</span><span id="stat-today-count" class="text-xs text-charcoal/65">0 de 0</span></div>
+            <div class="w-full h-2 bg-cream rounded-full mt-3 overflow-hidden"><div id="stat-today-bar" class="h-full bg-forest rounded-full transition-all" style="width:0%"></div></div>
+          </div>
+          <div class="bg-pure rounded-2xl p-5 border border-sage/40 shadow-card">
+            <p class="text-xs uppercase tracking-wider text-charcoal/55 font-medium">Cumplimiento del mes</p>
+            <div class="flex items-baseline justify-between mt-2"><span id="stat-month-pct" class="font-serif text-3xl text-forest font-semibold">0%</span><span id="stat-month-label" class="text-xs text-charcoal/65 capitalize">Mes</span></div>
+            <div class="w-full h-2 bg-cream rounded-full mt-3 overflow-hidden"><div id="stat-month-bar" class="h-full bg-sage rounded-full transition-all" style="width:0%"></div></div>
+          </div>
+          <div class="bg-pure rounded-2xl p-5 border border-sage/40 shadow-card">
+            <p class="text-xs uppercase tracking-wider text-charcoal/55 font-medium">Racha actual</p>
+            <div class="flex items-baseline justify-between mt-2"><span id="stat-streak" class="font-serif text-3xl text-forest font-semibold">0 días</span><span class="text-xs text-charcoal/65">Con actividad</span></div>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7 bg-pure rounded-3xl p-5 sm:p-7 border border-sage/40 shadow-soft">
+            <div class="flex items-center justify-between mb-6">
+              <h2 id="calendar-month-title" class="font-serif text-2xl text-forest font-medium capitalize"></h2>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="changeMonth(-1)" class="p-2.5 rounded-xl border border-sage/50 text-forest hover:bg-sage-light">‹</button>
+                <button type="button" onclick="changeMonth(1)" class="p-2.5 rounded-xl border border-sage/50 text-forest hover:bg-sage-light">›</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-7 gap-2 mb-2 text-center text-[11px] font-semibold uppercase text-charcoal/50">
+              <div>Lun</div><div>Mar</div><div>Mié</div><div>Jue</div><div>Vie</div><div>Sáb</div><div>Dom</div>
+            </div>
+            <div id="calendar-grid" class="grid grid-cols-7 gap-1.5 sm:gap-2"></div>
+          </div>
+          <div class="lg:col-span-5 bg-pure rounded-3xl p-5 sm:p-7 border border-sage/40 shadow-soft">
+            <div class="border-b border-sage/20 pb-4 mb-5">
+              <p class="text-xs uppercase tracking-[0.16em] text-forest font-semibold">Día seleccionado</p>
+              <h2 id="selected-date-heading" class="font-serif text-2xl text-forest font-medium capitalize mt-1"></h2>
+              <div class="mt-4">
+                <div class="flex items-center justify-between text-xs mb-1.5"><span class="text-charcoal/70 font-medium">Progreso del día</span><span id="selected-day-progress-text" class="font-semibold text-forest">0%</span></div>
+                <div class="w-full h-2.5 bg-cream rounded-full overflow-hidden"><div id="selected-day-progress-bar" class="h-full bg-forest rounded-full transition-all" style="width:0%"></div></div>
+              </div>
+            </div>
+            <div id="selected-day-habits" class="space-y-3.5 max-h-[540px] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hábitos -->
+    <section id="view-habitos" class="view-section">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <p class="text-xs uppercase tracking-[0.2em] text-forest font-semibold mb-2">Tu catálogo personal</p>
+            <h1 class="font-serif text-3xl sm:text-4xl text-forest font-medium">Hábitos</h1>
+          </div>
+          <button type="button" onclick="openHabitModal()" class="px-6 py-3 rounded-full text-sm font-medium bg-forest hover:bg-forest-hover text-pure shadow-sm">+ Crear nuevo hábito</button>
+        </div>
+        <div id="habits-list-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- Retos -->
+    <section id="view-retos" class="view-section">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <div class="max-w-2xl mb-10">
+          <p class="text-xs uppercase tracking-[0.2em] text-forest font-semibold mb-2">Desafíos guiados</p>
+          <h1 class="font-serif text-3xl sm:text-4xl text-forest font-medium mb-3">Retos</h1>
+        </div>
+        <div id="challenges-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- Cómo funciona -->
+    <section id="view-como-funciona" class="view-section">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-8">
+        <h1 class="font-serif text-3xl sm:text-5xl text-forest font-medium">Cómo funciona</h1>
+        <div class="bg-pure rounded-3xl p-8 border border-sage/40 shadow-card space-y-4">
+          <h2 class="font-serif text-2xl text-forest">1. Elige tus hábitos</h2>
+          <p class="text-charcoal/75">Crea hábitos diarios o en días específicos y añade varias repeticiones si lo necesitas (por ejemplo: Mañana y Noche).</p>
+          <h2 class="font-serif text-2xl text-forest pt-2">2. Regístralos en el calendario</h2>
+          <p class="text-charcoal/75">Cada día te muestra únicamente lo que te toca ese día. Todo se guarda automáticamente en tu navegador con <code>localStorage</code>.</p>
+          <h2 class="font-serif text-2xl text-forest pt-2">3. Mantén tu constancia</h2>
+          <p class="text-charcoal/75">Observa tu progreso mensual, tus rachas y únete a retos guiados de 7, 21 o 30 días.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sobre nosotros -->
+    <section id="view-sobre-nosotros" class="view-section">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-6">
+        <h1 class="font-serif text-3xl sm:text-5xl text-forest font-medium">Sobre nosotros</h1>
+        <div class="bg-pure rounded-3xl p-8 border border-sage/40 shadow-card space-y-4 text-charcoal/80 leading-relaxed">
+          <p><strong class="text-forest">DAY BY DAY</strong> es una herramienta minimalista y privada pensada para ayudarte a construir disciplina y organización sin ruido ni notificaciones innecesarias.</p>
+          <p>Todos tus datos permanecen únicamente en tu dispositivo.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-pure border-t border-sage/30 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-charcoal/55">
+      <p>&copy; <span id="footer-year"></span> DAY BY DAY. Small habits. Big changes.</p>
+      <p>Datos guardados localmente en tu navegador.</p>
+    </div>
+  </footer>
+
+  <!-- Modal Hábito -->
+  <div id="habit-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop">
+    <div class="bg-pure w-full max-w-lg rounded-3xl border border-sage/50 shadow-soft overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-5 border-b border-sage/20">
+        <h2 id="habit-modal-title" class="font-serif text-2xl text-forest font-medium">Nuevo hábito</h2>
+        <button type="button" onclick="closeHabitModal()" class="p-2 rounded-xl text-charcoal/60 hover:bg-cream">✕</button>
+      </div>
+      <form onsubmit="saveHabitForm(event)" class="p-6 space-y-5">
+        <input type="hidden" id="habit-id" value="" />
+        <div>
+          <label for="habit-name" class="block text-sm font-medium text-charcoal mb-1.5">Nombre del hábito</label>
+          <input id="habit-name" type="text" required placeholder="Ej: Skincare, Beber agua, Leer..." class="w-full px-4 py-2.5 rounded-xl bg-cream/60 border border-sage/50 text-sm focus:bg-pure focus:border-forest" />
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label for="habit-category" class="block text-sm font-medium text-charcoal mb-1.5">Categoría</label>
+            <select id="habit-category" class="w-full px-4 py-2.5 rounded-xl bg-cream/60 border border-sage/50 text-sm">
+              <option value="Salud">Salud</option>
+              <option value="Estudios">Estudios</option>
+              <option value="Bienestar">Bienestar</option>
+              <option value="Productividad">Productividad</option>
+              <option value="Cuidado personal">Cuidado personal</option>
+            </select>
+          </div>
+          <div>
+            <label for="habit-reps" class="block text-sm font-medium text-charcoal mb-1.5">Repeticiones al día</label>
+            <input id="habit-reps" type="number" min="1" max="8" value="1" class="w-full px-4 py-2.5 rounded-xl bg-cream/60 border border-sage/50 text-sm" />
+          </div>
+        </div>
+        <div class="pt-3 flex items-center justify-end gap-3 border-t border-sage/20">
+          <button type="button" onclick="closeHabitModal()" class="px-5 py-2.5 rounded-full text-sm font-medium text-charcoal/75 hover:bg-cream">Cancelar</button>
+          <button type="submit" class="px-6 py-2.5 rounded-full text-sm font-medium bg-forest hover:bg-forest-hover text-pure">Guardar hábito</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-forest text-pure text-sm px-5 py-3 rounded-2xl shadow-soft"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

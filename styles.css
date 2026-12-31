@@ -1,0 +1,84 @@
+:root {
+  --cream: #F6F4EE;
+  --sage: #A8B5A0;
+  --forest: #354438;
+  --charcoal: #242424;
+  --white: #FFFFFF;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--cream);
+  color: var(--charcoal);
+  font-family: 'DM Sans', system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--charcoal);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+.view-section {
+  display: none;
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.view-section.active {
+  display: block;
+  animation: fadeSlideIn 0.35s ease forwards;
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.habit-check-pill {
+  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.habit-check-pill:hover { border-color: var(--forest); }
+.habit-check-pill.checked {
+  background-color: var(--forest);
+  border-color: var(--forest);
+  color: var(--white);
+}
+
+.cal-day-btn { transition: all 0.18s ease; }
+.cal-day-btn:hover:not(:disabled) {
+  background-color: #E6EBE3;
+  border-color: var(--sage);
+}
+.cal-day-btn.selected {
+  background-color: var(--forest);
+  color: var(--white);
+  border-color: var(--forest);
+}
+.cal-day-btn.today-ring:not(.selected) {
+  border-color: var(--forest);
+  font-weight: 700;
+}
+
+.modal-backdrop {
+  backdrop-filter: blur(4px);
+  background-color: rgba(36, 36, 36, 0.35);
+}
+
+.nav-link { position: relative; transition: color 0.2s ease; }
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 1.5px;
+  background-color: var(--forest);
+  transition: width 0.25s ease;
+}
+.nav-link:hover::after,
+.nav-link.active::after { width: 100%; }
+.nav-link.active { color: var(--forest); font-weight: 600; }
